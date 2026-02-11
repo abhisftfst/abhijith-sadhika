@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>my valentine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #fff0f3; --accent: #ff4d6d; --white: #ffffff; --text: #590d22; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; background-color: var(--bg); font-family: 'Quicksand', sans-serif; color: var(--text); overflow: hidden; }
+        .journal-container { height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; display: none; }
+        .page { height: 100vh; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; scroll-snap-align: start; position: relative; padding: 20px; box-sizing: border-box; }
+        #question-area { height: 100vh; width: 100%; display: flex; align-items: center; justify-content: center; background: var(--bg); }
+        .diary-cover { width: 85%; max-width: 400px; background: var(--white); padding: 40px 20px; border-radius: 30px; box-shadow: 0 20px 50px rgba(255, 77, 109, 0.15); text-align: center; border: 1px solid rgba(255, 77, 109, 0.1); }
+        .main-title { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--accent); margin-bottom: 25px; }
+        .cat-gif { width: 140px; height: 140px; margin-bottom: 20px; border-radius: 10px; }
+        .btn-container { display: flex; justify-content: center; gap: 20px; }
+        .btn { padding: 12px 25px; border-radius: 25px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        #yesBtn { background: var(--accent); color: white; }
+        #noBtn { background: #eee; color: #555; position: relative; z-index: 10; }
+        .reasons-grid { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 350px; }
+        .reason-box { background: white; padding: 15px; border-radius: 15px; border: 1px dashed var(--accent); cursor: pointer; text-align: center; min-height: 40px; }
+        .reason-text { display: none; font-size: 0.85rem; line-height: 1.4; animation: fadeIn 0.5s; }
+        .reason-box.open .reason-text { display: block; }
+        .reason-box.open .box-icon { display: none; }
+        .letter-paper { width: 90%; max-width: 350px; background: #fff; padding: 25px; border-radius: 5px; border-left: 8px solid #ffccd5; box-shadow: 5px 5px 15px rgba(0,0,0,0.05); background-image: linear-gradient(#f1f1f1 1px, transparent 1px); background-size: 100% 1.5rem; }
+        .scratch-container { position: relative; width: 260px; height: 320px; border: 5px solid white; border-radius: 10px; overflow: hidden; background: #000; }
+        .revealed-photo { width: 100%; height: 100%; object-fit: cover; }
+        #scratchCanvas { position: absolute; top: 0; left: 0; touch-action: none; cursor: crosshair; }
+        .timer-display { display: flex; gap: 10px; margin-top: 15px; }
+        .time-box { display: flex; flex-direction: column; align-items: center; min-width: 50px; }
+        .time-box span { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+        .writing-effect { font-family: 'Dancing Script', cursive; font-size: 1.6rem; min-height: 60px; text-align: center; }
+        .book-cover-final { width: 140px; height: 200px; background: var(--accent); border-radius: 5px 12px 12px 5px; display: flex; align-items: center; justify-content: center; color: white; transform-origin: left; transition: transform 1.5s; box-shadow: 5px 5px 15px rgba(0,0,0,0.2); }
+        .book-closed { transform: rotateY(-170deg); }
+        .apology-overlay { position: fixed; inset: 0; background: var(--bg); display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 5000; animation: fadeIn 1.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .scroll-hint { position: absolute; bottom: 15px; color: var(--accent); font-size: 0.8rem; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%,100% {transform: translateY(0);} 50% {transform: translateY(-8px);} }
+    </style>
+</head>
+<body>
+    <div id="question-area">
+        <div class="diary-cover">
+            <img src="https://media.tenor.com/IC6_69u8870AAAAi/lucky-cat-rose-flower.gif" class="cat-gif">
+            <h1 class="main-title">Will you be my valentine for the rest of our life?</h1>
+            <div class="btn-container">
+                <button class="btn" id="yesBtn" onclick="handleYes()">YES! ❤️</button>
+                <button class="btn" id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">No</button>
+            </div>
+        </div>
+    </div>
+    <div class="journal-container" id="journal">
+        <section class="page">
+            <img src="https://media.tenor.com/S6-53D2fF_oAAAAi/love-cats.gif" style="width: 180px;">
+            <h2 class="thank-you-text">Thank you for choosing me babe 😚</h2>
+            <div class="scroll-hint">Swipe up 👆</div>
+        </section>
+        <section class="page">
+            <h2 style="font-family: 'Dancing Script', cursive; color: var(--accent);">Why I Love You...</h2>
+            <div class="reasons-grid">
+                <div class="reason-box" onclick="this.classList.add('open')"><span class="box-icon">🎁</span><p class="reason-text">Ponneh nammal koreeh situationsil koodeh kadann poitt und enneh aa situation okkeyum ni nteh koodeh indaarn thank youuuuu 😚</p></div>
+                <div class="reason-box" onclick="this.classList.add('open')"><span class="box-icon">🎁</span><p class="reason-text">Thank youuuuu babe for understanding me and my feelings</p></div>
+                <div class="reason-box" onclick="this.classList.add('open')"><span class="box-icon">🎁</span><p class="reason-text">I love youu babe with my whole life 🙃</p></div>
+                <div class="reason-box" onclick="this.classList.add('open')"><span class="box-icon">🎁</span><p class="reason-text">Sorry for all the mistakes and misunderstandings made by me babee I am very sorry for hurting you 🙂</p></div>
+                <div class="reason-box" onclick="this.classList.add('open')"><span class="box-icon">🎁</span><p class="reason-text">Love youuu ummmwahhhhhhhhhhhh 💋💋💋</p></div>
+            </div>
+        </section>
+        <section class="page">
+            <div class="letter-paper">
+                <h3 style="font-family: 'Dancing Script', cursive; margin: 0;">Dear Vave,</h3>
+                <p style="font-size: 0.85rem; line-height: 1.5;">Babeyyy luvv youuu chakkareeh nammadeh aathyatheh valentine's day aahn ith 🙃 I am soo happy to have youu babeee 💋 enikkariyaam njn vaveeneh koreeh hurt chythittund sorry kettah mutheyy arinjond ithuvareh ninneh hurt aakittillah.nteh kunj nteh ellam aahn chakkarayaahn nteh</p>
+            </div>
+        </section>
+        <section class="page">
+            <img src="https://media.tenor.com/mYvD282fX38AAAAi/milk-and-mocha-bear-couple.gif" style="width: 150px;">
+            <h1 style="text-align: center; font-family: 'Dancing Script', cursive; font-size: 1.8rem; padding: 0 10px;">happy valentine's day babeee 🙃💋😚 thank youuuuu for choosing me</h1>
+        </section>
+        <section class="page" style="background: #111;">
+            <h2 style="color: white; font-family: 'Dancing Script', cursive;">Our Moment ❤️</h2>
+            <div class="scratch-container">
+                <img src="https://i.postimg.cc/BvPSzwYg/IMG-20260211-141058.jpg" class="revealed-photo">
+                <canvas id="scratchCanvas"></canvas>
+            </div>
+            <p style="color: #888; font-size: 0.7rem; margin-top: 10px;">Scratch to reveal us</p>
+        </section>
+        <section class="page">
+            <h2 style="font-family: 'Dancing Script', cursive; color: var(--accent);">Our Anniversary</h2>
+            <p style="font-size: 0.9rem;">July 12, 2026</p>
+            <div class="timer-display">
+                <div class="time-box"><span id="days">00</span><small>Days</small></div>
+                <div class="time-box"><span id="hours">00</span><small>Hrs</small></div>
+                <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
+                <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
+            </div>
+        </section>
+        <section class="page">
+            <p id="eternal-text" class="writing-effect"></p>
+            <div id="finalGift" style="font-size: 4rem; cursor: pointer;" onclick="openFinalGift()">🎁</div>
+            <p id="final-promise" style="opacity: 0; text-align: center; font-weight: 500; transition: 2s; padding: 0 30px; font-size: 1rem;">this may be the end of the book but our relationship never ends i promise 😚</p>
+        </section>
+        <section class="page">
+            <div class="book-cover-final" id="finalCover"><h3 style="font-family: 'Dancing Script', cursive;">my valentine</h3></div>
+            <button id="close-btn" class="btn" onclick="closeJournal()" style="margin-top: 30px; background: var(--accent); color: white;">Close Book</button>
+        </section>
+    </div>
+    <div id="final-apology" class="apology-overlay">
+        <p style="font-size: 1.2rem; padding: 0 20px;">I am sorry for the all mistakes I've made babe 🙂</p>
+        <div style="font-size: 2.5rem; margin-top: 10px;">❤️</div>
+    </div>
+    <script>
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'fixed';
+            btn.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 40) + 'px';
+        }
+        function handleYes() {
+            document.getElementById('question-area').style.display = 'none';
+            document.getElementById('journal').style.display = 'block';
+            for(let i=0; i<15; i++) setTimeout(createKiss, i*150);
+            initScratch();
+            startWriting();
+        }
+        function createKiss() {
+            const kiss = document.createElement('div');
+            kiss.innerHTML = '💋'; kiss.style.position = 'fixed';
+            kiss.style.left = Math.random() * 90 + 'vw'; kiss.style.top = Math.random() * 90 + 'vh';
+            kiss.style.fontSize = '35px'; kiss.style.zIndex = '6000';
+            document.body.appendChild(kiss);
+            kiss.animate([{transform:'scale(0)', opacity:1}, {transform:'scale(2.5)', opacity:0}], {duration: 2000});
+            setTimeout(() => kiss.remove(), 2000);
+        }
+        function initScratch() {
+            const canvas = document.getElementById('scratchCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 260; canvas.height = 320;
+            ctx.fillStyle = '#ffb3c1'; ctx.fillRect(0,0,260,320);
+            ctx.globalCompositeOperation = 'destination-out';
+            const handleScratch = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
+                const y = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
+                ctx.beginPath(); ctx.arc(x, y, 35, 0, Math.PI*2); ctx.fill();
+            };
+            canvas.addEventListener('mousemove', (e) => { if(e.buttons==1) handleScratch(e); });
+            canvas.addEventListener('touchmove', handleScratch);
+        }
+        function startWriting() {
+            const str = "I love you forever ponneh 💋 since my last breath";
+            let i = 0;
+            const timer = setInterval(() => {
+                if(i < str.length) { document.getElementById("eternal-text").innerHTML += str.charAt(i); i++; }
+                else clearInterval(timer);
+            }, 100);
+        }
+        function openFinalGift() {
+            document.getElementById('finalGift').style.display = 'none';
+            document.getElementById('final-promise').style.opacity = '1';
+            for(let i=0; i<25; i++) setTimeout(createKiss, i*120);
+        }
+        function closeJournal() {
+            document.getElementById('finalCover').classList.add('book-closed');
+            document.getElementById('close-btn').style.display = 'none';
+            setTimeout(() => { document.getElementById('final-apology').style.display
